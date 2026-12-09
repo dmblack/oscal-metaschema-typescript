@@ -1,0 +1,4 @@
+Project code is MIT licensed.
+Shared generator and reproducibility infrastructure derive from dmblack/oscal-typescript at the commit recorded in generator.lock.json, under MIT.
+Original NIST OSCAL and Metaschema sources retain their release-specific notices, which are included unchanged.
+Metadata preserves constraints for downstream evaluation and does not perform OSCAL validation.

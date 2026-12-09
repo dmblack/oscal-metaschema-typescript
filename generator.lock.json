@@ -1,0 +1,6 @@
+{
+  "version": "1",
+  "repository": "https://github.com/dmblack/oscal-typescript",
+  "commit": "3564cebbe425d71706d89f11ef7cd0e8181db361",
+  "scope": "Pinned generator API and independently reusable acquisition, distribution, verification and release infrastructure; NIST input bytes remain authoritative."
+}
