@@ -15,7 +15,7 @@ const ROOT = fileURLToPath(new URL('../', import.meta.url))
  * Freeze maintained implementation identities before compilation and detect edits before promotion.
  * @returns {Promise<object>} Exact implementation, dependency-lock and runtime identities.
  */
-async function captureToolchain() {
+export async function captureToolchain() {
   const generator = []
   const implementation = []
   for (const directory of ['src', 'types', 'scripts'])

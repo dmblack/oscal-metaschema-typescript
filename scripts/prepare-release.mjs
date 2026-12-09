@@ -5,6 +5,7 @@ import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { canonicalJson, compareStrings, sha256 } from '../src/sources.mjs'
+import { captureToolchain } from './build.mjs'
 
 /** Maintained project inputs resolve independently of the caller's working directory. */
 const ROOT = fileURLToPath(new URL('../', import.meta.url))
@@ -65,15 +66,8 @@ export async function prepareRelease({ output, destination }) {
     throw new Error('Release evidence does not match the maintained source and archive inputs.')
   if (!Array.isArray(generation.toolchain.generator) || !generation.toolchain.generator.length)
     throw new Error('Generation implementation identities are required.')
-  for (const input of generation.toolchain.generator) {
-    if (
-      !/^(?:src\/[a-z-]+\.mjs|scripts\/build\.mjs|package\.json|\.node-version|LICENSE)$/u.test(
-        input.path
-      ) ||
-      input.sha256 !== sha256(await readFile(join(ROOT, input.path)))
-    )
-      throw new Error(`Maintained generator differs from the candidate build: ${input.path}`)
-  }
+  if (canonicalJson(generation.toolchain) !== canonicalJson(await captureToolchain()))
+    throw new Error('Maintained generator or toolchain differs from the candidate build.')
   const artifacts = new Map()
   for (const artifact of archives.artifacts) {
     if (
